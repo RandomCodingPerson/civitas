@@ -1,65 +1,132 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import "../styles/homepage/homepage.scss";
+
+
+
+const SLIDES = [
+  { id: "hero", type: "hero" },
+
+  {
+    id: "discover",
+    type: "feature",
+    number: "01",
+    title: "Discover",
+    subtitle: "Unified news feed",
+    body:
+      "Browse stories from multiple outlets and user submissions in one stream.",
+    image: '/News.png',
+  },
+
+  {
+    id: "compare",
+    type: "feature",
+    number: "02",
+    title: "Compare",
+    subtitle: "Same story, different framing",
+    body:
+      "View how reporting differs across publishers side-by-side.",
+    image: "/Compare.png",
+  },
+
+  {
+    id: "ai",
+    type: "feature",
+    number: "03",
+    title: "Analyze",
+    subtitle: "AI + bias context",
+    body:
+      "Each story includes an AI summary and structured bias indicators.",
+    image: "/Summarize.png",
+  },
+
+  {
+    id: "community",
+    type: "feature",
+    number: "04",
+    title: "Annotate",
+    subtitle: "Community context layer",
+    body:
+      "Users add corrections, clarifications, and notes directly on stories.",
+    image: "/Analyze.png",
+  },
+
+  { id: "cta", type: "cta" },
+];
+
+function Hero() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="hero">
+      <h1>
+        Understand the news <br />
+        <em>beyond a single source</em>
+      </h1>
+
+      <p>
+        Civitas reveals how stories change across outlets, with comparisons,
+        AI summaries, and community context.
+      </p>
+
+      <div className="heroActions">
+        <a href="/discover" className="primary">Start Exploring</a>
+        <a href="/search" className="secondary">Sign Up</a>
+      </div>
+    </div>
+  );
+}
+
+function Feature({ slide }) {
+  return (
+    <div className="feature">
+      <div className="text">
+        <div className="num">{slide.number}</div>
+
+        <h2 className="title">{slide.title}</h2>
+
+        <div className="subtitle">{slide.subtitle}</div>
+
+        <p className="body">{slide.body}</p>
+      </div>
+
+      <div className="imageWrap">
+        <img src={slide.image} alt={slide.title} />
+      </div>
+    </div>
+  );
+}
+
+function CTA() {
+  return (
+    <div className="cta">
+      <h2>
+        See the full picture <br />
+        <em>not just one version</em>
+      </h2>
+
+      <p>
+        Explore stories, compare reporting, and understand how narratives are shaped.
+      </p>
+
+      <a href="/discover">Enter Civitas →</a>
+    </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <div className="homeScroll">
+      {SLIDES.map((s) => (
+        <section key={s.id} className="slide">
+          {s.type === "hero" && <Hero />}
+          {s.type === "feature" && <Feature slide={s} />}
+          {s.type === "cta" && <CTA />}
+        </section>
+      ))}
+
+      {/* progress bar */}
+      <div className="progressBar">
+        <div className="progressFill" />
+      </div>
     </div>
   );
 }

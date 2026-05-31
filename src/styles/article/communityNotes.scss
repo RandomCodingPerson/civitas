@@ -1,0 +1,293 @@
+.sectionDivider {
+  border: none;
+  border-top: 1px solid var(--light-gray);
+  margin: 36px 0;
+}
+
+.communityNotes {
+  h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 800;
+    font-size: 35px;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    line-height: 1em;
+    text-align: center;
+    margin-bottom: 24px;
+
+    .summ {
+      color: var(--gray);
+      font-style: italic;
+    }
+  }
+
+  // ── Note cards ──────────────────────────────────────────────────────
+
+  .note {
+    background: var(--cream);
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+
+    .noteText {
+      font-family: "Geist", sans-serif;
+      font-size: 15px;
+      line-height: 1.6em;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .noteImage {
+      width: 100%;
+      border-radius: 7px;
+      margin-bottom: 12px;
+      object-fit: cover;
+      max-height: 320px;
+    }
+
+    .noteMeta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .noteAuthor {
+        font-family: "Geist", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dark);
+        letter-spacing: 0.04em;
+      }
+
+      .noteDate {
+        font-family: "Geist", sans-serif;
+        font-size: 12px;
+        color: var(--gray);
+        flex: 1;
+      }
+
+      .upvoteBtn {
+        background: var(--lightest-gray);
+        border: 1px solid var(--light-gray);
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-family: "Geist", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dark);
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease;
+
+        &:hover {
+          background: var(--light-gray);
+          transform: translateY(-1px);
+        }
+      }
+    }
+
+    // Pending note variant — muted
+    &.pending {
+      opacity: 0.6;
+      border-style: dashed;
+      background: transparent;
+
+      .pendingLabel {
+        font-family: "Geist", sans-serif;
+        font-size: 11px;
+        color: var(--gray);
+        letter-spacing: 0.04em;
+        flex: 1;
+      }
+    }
+  }
+
+  .emptyState {
+    font-family: "Geist", sans-serif;
+    font-size: 14px;
+    color: var(--gray);
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  // ── Pending toggle ───────────────────────────────────────────────────
+
+  .pendingSection {
+    margin: 8px 0 20px;
+
+    .pendingToggle {
+      background: none;
+      border: none;
+      font-family: "Geist", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0 0 14px;
+      width: 100%;
+      text-align: left;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: var(--dark);
+      }
+    }
+  }
+
+  // ── Add note form ────────────────────────────────────────────────────
+
+  .addNote {
+    background: #ffefd3;
+    border-radius: 10px;
+    padding: 28px;
+    margin-top: 8px;
+    opacity: 0.9;
+
+    h3 {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    // Text / Image toggle
+    .modeToggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+
+      button {
+        flex: 1;
+        padding: 8px 0;
+        border-radius: 6px;
+        border: 1.5px solid var(--light-gray);
+        background: var(--cream);
+        font-family: "Geist", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--gray);
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &:hover {
+          border-color: var(--dark);
+          color: var(--dark);
+        }
+
+        &.active {
+          background: var(--dark);
+          border-color: var(--dark);
+          color: #fff;
+        }
+      }
+    }
+
+    // Textarea
+    .noteInput {
+      width: 100%;
+      border: 1.5px solid var(--light-gray);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: "Geist", sans-serif;
+      font-size: 14px;
+      line-height: 1.6em;
+      color: var(--dark);
+      background: var(--cream);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease;
+
+      &::placeholder {
+        color: var(--light-gray);
+      }
+
+      &:focus {
+        border-color: var(--dark);
+      }
+    }
+
+    // Image upload area
+    .imageUpload {
+      margin-bottom: 14px;
+
+      .chooseImg {
+        width: 100%;
+        padding: 32px;
+        border: 1.5px dashed var(--light-gray);
+        border-radius: 8px;
+        background: var(--cream);
+        font-family: "Geist", sans-serif;
+        font-size: 14px;
+        color: var(--gray);
+        cursor: pointer;
+        transition: border-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+          border-color: var(--dark);
+          color: var(--dark);
+        }
+      }
+
+      .imagePreview {
+        position: relative;
+
+        img {
+          width: 100%;
+          border-radius: 8px;
+          object-fit: cover;
+          max-height: 260px;
+        }
+
+        .removeImg {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          background: rgba(0, 0, 0, 0.6);
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          padding: 4px 10px;
+          font-family: "Geist", sans-serif;
+          font-size: 12px;
+          cursor: pointer;
+          transition: background 0.15s ease;
+
+          &:hover {
+            background: rgba(0, 0, 0, 0.85);
+          }
+        }
+      }
+    }
+
+    // Submit button
+    .submitBtn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-family: "Geist", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+
+      &:hover:not(:disabled) {
+        opacity: 0.85;
+      }
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

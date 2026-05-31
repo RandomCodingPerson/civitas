@@ -1,0 +1,198 @@
+.searchPage {
+  width: 90vw;
+  padding: 5vw;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+
+  // ── Header ─────────────────────────────────────────────
+
+  .searchHeader {
+    margin-bottom: 20px;
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 35px;
+      letter-spacing: -0.03em;
+      line-height: 1em;
+      margin-bottom: 6px;
+    }
+
+    .subtag {
+      font-family: "Geist", sans-serif;
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 10px;
+    }
+  }
+
+  // ── Search bar ─────────────────────────────────────────
+
+  .searchForm {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+
+    input {
+      flex: 1;
+      padding: 10px 12px;
+
+      font-family: "Geist", sans-serif;
+      font-size: 13px;
+
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+
+      background: var(--cream);
+      color: var(--dark);
+
+      outline: none;
+
+      &:focus {
+        border-color: var(--gray);
+      }
+    }
+
+    button {
+      padding: 10px 14px;
+
+      background: var(--dark);
+      color: var(--cream);
+
+      border: none;
+      border-radius: 8px;
+
+      font-size: 12px;
+      font-family: "Geist", sans-serif;
+
+      cursor: pointer;
+
+      transition: background 0.15s ease;
+
+      &:hover {
+        background: var(--gray);
+      }
+    }
+  }
+
+  // ── State text ─────────────────────────────────────────
+
+  .stateText {
+    font-family: "Geist", sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+    margin: 20px 0;
+
+    &.error {
+      color: #a33;
+    }
+  }
+
+  // ── Results rail (SameStory style) ─────────────────────
+
+  .resultsRail {
+    display: flex;
+    gap: 14px;
+    overflow-x: wrap;
+    flex-wrap: wrap;
+
+    padding: 16px;
+    margin-top: 20px;
+
+    border-radius: 10px;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // ── Card (identical to Discover headline system) ───────
+
+  .headline {
+    flex-shrink: 0;
+    width: 240px;
+    scroll-snap-align: start;
+
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    overflow: hidden;
+
+    background: var(--cream);
+
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    display:flex;
+    flex-direction:column;
+    justify-content: space-between;
+
+    &:hover {
+      border-color: var(--gray);
+      transform: translateY(-2px);
+    }
+
+    .headlineImg {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .headlineText {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4em;
+      letter-spacing: -0.01em;
+      color: var(--dark);
+
+      margin: 12px 12px 6px 12px;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .content {
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      line-height: 1.5em;
+      color: var(--gray);
+
+      margin: 0 12px 10px 12px;
+
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    button {
+      width: calc(100% - 24px);
+      margin: 0 12px 12px 12px;
+
+      background: var(--dark);
+      color: var(--cream);
+
+      border: none;
+      border-radius: 6px;
+
+      height: 36px;
+      font-size: 11px;
+      font-family: "Geist", sans-serif;
+
+      cursor: pointer;
+
+      transition: background 0.15s ease;
+      margin-top: auto;
+
+      &:hover {
+        background: var(--gray);
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+/* app/article/[id]/article.module.css */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.left {
+  padding: 48px 56px;
+  border-right: 1px solid #e8e8e4;
+  max-width: 700px;
+}
+
+.right {
+  padding: 48px 56px;
+  background: #fafaf8;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.source {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.date {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.title {
+  font-family: 'Georgia', serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin-bottom: 28px;
+}
+
+.heroImage {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 32px;
+  object-fit: cover;
+  max-height: 400px;
+}
+
+.body {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.parsedContent p { margin-bottom: 20px; }
+.parsedContent h2 { font-size: 22px; font-weight: 700; margin: 32px 0 12px; }
+.parsedContent img { width: 100%; border-radius: 4px; margin: 16px 0; }
+.parsedContent a { color: #111; }
+
+.loadingText { color: #aaa; font-style: italic; }
+.errorText   { color: #aaa; margin-bottom: 12px; }
+
+.originalLink {
+  display: inline-block;
+  margin-top: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 2px;
+}
+
+.notFound {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 18px;
+  color: #aaa;
+}

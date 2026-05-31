@@ -1,0 +1,196 @@
+.sameStory {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--light-gray);
+
+  // ── Header ──────────────────────────────────────────────────────────
+
+  .ssHeader {
+    margin-bottom: 28px;
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 35px;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+      line-height: 1em;
+      margin-bottom: 6px;
+
+      .summ {
+        color: var(--gray);
+      }
+    }
+
+    .ssSubtag {
+      font-family: "Geist", sans-serif;
+      font-size: 13px;
+      color: var(--gray);
+    }
+  }
+
+  .ssLoading {
+    font-family: "Geist", sans-serif;
+    font-size: 14px;
+    color: var(--gray);
+    font-style: italic;
+    padding: 20px 0;
+  }
+
+  // ── Clusters ─────────────────────────────────────────────────────────
+
+  .ssClusters {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .ssCluster {
+    .ssClusterHeader {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ssTopic {
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dark);
+      background: var(--lightest-gray);
+      border-radius: 3px;
+      padding: 4px 10px;
+    }
+
+    .ssCount {
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      color: var(--gray);
+    }
+  }
+
+  // ── Scroll row ───────────────────────────────────────────────────────
+
+  .ssScrollWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ssScroll {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    flex: 1;
+
+    // Hide scrollbar
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .ssArrow {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--light-gray);
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: border-color 0.15s, background 0.15s;
+    padding: 0;
+
+    &:hover {
+      border-color: var(--dark);
+      background: var(--lightest-gray);
+    }
+  }
+
+  // ── Article cards ─────────────────────────────────────────────────────
+
+  .ssCard {
+    flex-shrink: 0;
+    width: 240px;
+    scroll-snap-align: start;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    background: var(--cream);
+
+    &:hover {
+      border-color: var(--gray);
+      transform: translateY(-2px);
+    }
+
+    &.ssCardOriginal {
+      border-color: var(--dark);
+    }
+  }
+
+  .ssCardImg {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ssCardBody {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ssCardSource {
+    font-family: "Geist", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ssOriginalBadge {
+    background: var(--dark);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .ssCardTitle {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.4em;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+  }
+
+  .ssCardDesc {
+    font-family: "Geist", sans-serif;
+    font-size: 11px;
+    line-height: 1.5em;
+    color: var(--gray);
+  }
+}

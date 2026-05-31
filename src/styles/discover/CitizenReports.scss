@@ -1,0 +1,252 @@
+.citizenReports {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--light-gray);
+
+  // ── Header ──────────────────────────────────────────────────────────
+
+  .crHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 35px;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+      line-height: 1em;
+      margin-bottom: 6px;
+
+      .summ {
+        color: var(--gray);
+      }
+    }
+
+    .crSubtag {
+      font-family: "Geist", sans-serif;
+      font-size: 13px;
+      color: var(--gray);
+    }
+  }
+
+  .writeBtn {
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-family: "Geist", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  // ── Write form ───────────────────────────────────────────────────────
+
+  .crForm {
+    background: #ffefd3;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .crInput {
+    width: 100%;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-family: "Geist", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.15s ease;
+
+    &::placeholder {
+      color: var(--light-gray);
+      font-weight: 400;
+    }
+
+    &:focus {
+      border-color: var(--dark);
+    }
+  }
+
+  .crTopicInput {
+    font-size: 13px;
+    font-weight: 400;
+    padding: 10px 16px;
+  }
+
+  .crTextarea {
+    width: 100%;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 7px;
+    padding: 14px 16px;
+    font-family: "Geist", sans-serif;
+    font-size: 14px;
+    line-height: 1.7em;
+    color: var(--dark);
+    background: var(--cream);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s ease;
+
+    &::placeholder {
+      color: var(--light-gray);
+    }
+
+    &:focus {
+      border-color: var(--dark);
+    }
+  }
+
+  .crSubmitBtn {
+    align-self: flex-end;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 28px;
+    font-family: "Geist", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+
+    &:hover:not(:disabled) {
+      opacity: 0.8;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  // ── Cards grid ───────────────────────────────────────────────────────
+
+  .crGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding-bottom: 5vh;
+  }
+
+  .crCard {
+    background: var(--cream);
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--gray);
+    }
+  }
+
+  .crTopic {
+    display: inline-block;
+    font-family: "Geist", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: var(--lightest-gray);
+    border-radius: 3px;
+    padding: 3px 8px;
+    align-self: flex-start;
+  }
+
+  .crTitle {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.3em;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+  }
+
+  .crSnippet {
+    font-family: "Geist", sans-serif;
+    font-size: 13px;
+    line-height: 1.6em;
+    color: var(--gray);
+    flex: 1;
+  }
+
+  .crMeta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+
+    .crAuthor {
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .crDate {
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      color: var(--gray);
+      flex: 1;
+    }
+
+    .crUpvote {
+      background: var(--lightest-gray);
+      border: 1px solid var(--light-gray);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+      cursor: pointer;
+      transition: background 0.15s ease;
+
+      &:hover:not(:disabled) {
+        background: var(--light-gray);
+      }
+
+      &.voted {
+        background: var(--dark);
+        color: #fff;
+        border-color: var(--dark);
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  .crEmpty {
+    font-family: "Geist", sans-serif;
+    font-size: 14px;
+    color: var(--gray);
+    text-align: center;
+    padding: 32px 0;
+  }
+}

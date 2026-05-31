@@ -1,0 +1,76 @@
+.civitasHeader {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: var(--cream);
+  border-bottom: 1px solid var(--light-gray);
+
+  padding: 14px 5vw;
+
+  .headerInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+    color: var(--dark);
+    cursor: pointer;
+  }
+
+  .nav {
+    display: flex;
+    gap: 18px;
+
+    button {
+      font-family: "Geist", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      background: none;
+      border: none;
+      color: var(--gray);
+      cursor: pointer;
+
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: var(--dark);
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+
+    .iconBtn {
+      font-family: "Geist", sans-serif;
+      font-size: 11px;
+
+      background: var(--lightest-gray);
+      border: 1px solid var(--light-gray);
+      color: var(--dark);
+
+      padding: 6px 10px;
+      border-radius: 6px;
+
+      cursor: pointer;
+
+      transition: border-color 0.15s ease, background 0.15s ease;
+
+      &:hover {
+        border-color: var(--gray);
+        background: var(--cream);
+      }
+    }
+  }
+}

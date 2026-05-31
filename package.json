@@ -9,9 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@postlight/parser": "^2.2.3",
+    "@supabase/supabase-js": "^2.106.2",
+    "framer-motion": "^12.40.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-router-dom": "^7.16.0",
+    "sass": "^1.100.0",
+    "typewriter-effect": "^2.22.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
